@@ -36,7 +36,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     webResponse.headers.forEach((value: string, key: string) => {
       if (key.toLowerCase() === 'set-cookie') {
-        const cookies = (webResponse.headers as any).getSetCookie?.()
+        // @ts-expect-error Headers.getSetCookie is standard in Node 20+ but might not be present in type definitions
+        const cookies = webResponse.headers.getSetCookie()
         res.setHeader(key, cookies)
       } else {
         res.setHeader(key, value)
