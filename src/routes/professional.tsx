@@ -184,13 +184,19 @@ function Professional() {
               </h2>
               <div className="education-grid">
                 <article className="education-card glass-panel-inner">
-                  <span className="degree-badge">Postgraduate (2012 – 2014)</span>
+                  <div className="education-header">
+                    <span className="degree-badge">Postgraduate</span>
+                    <span className="education-year">2012 – 2014</span>
+                  </div>
                   <h3>M.Sc. (Tech) – Embedded Systems</h3>
                   <p className="school">Manipal University</p>
                   <p className="edu-desc">Advanced software engineering, distributed systems, embedded architectures, and control logic.</p>
                 </article>
                 <article className="education-card glass-panel-inner">
-                  <span className="degree-badge">Graduate (2008 – 2012)</span>
+                  <div className="education-header">
+                    <span className="degree-badge">Graduate</span>
+                    <span className="education-year">2008 – 2012</span>
+                  </div>
                   <h3>Bachelor of Engineering – Electronics &amp; Communication</h3>
                   <p className="school">K.V.G College of Engineering, Sullia</p>
                   <p className="edu-desc">Signal processing, system automation, logic design, and basic computing principles.</p>
