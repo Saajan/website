@@ -95,7 +95,7 @@ function Professional() {
                 Currently designing AI-driven analytics, advanced search pipelines, and agentic integrations at Conviva.
               </p>
               <div className="hero-actions">
-                <a href="mailto:contact@saajan.work" className="primary-cta-btn">
+                <a href="mailto:saajan.sn@gmail.com" className="primary-cta-btn">
                   <Mail size={16} /> Get in Touch
                 </a>
                 <Link to="/professional/blog" className="secondary-cta-btn">
