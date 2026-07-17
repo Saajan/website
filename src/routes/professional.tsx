@@ -11,7 +11,7 @@ const skillCategories = [
   {
     title: 'AI & Machine Learning',
     description: 'Agentic workflows, retrieval systems, and predictive models',
-    skills: ['LLMs', 'RAG', 'AI/ML', 'Python', 'Django'],
+    skills: ['LLMs', 'RAG', 'AI/ML', 'Python', 'Django', 'Model Context Protocol (MCP)'],
   },
   {
     title: 'Frontend Architecture',
@@ -32,39 +32,57 @@ const skillCategories = [
 
 const timeline = [
   {
-    year: '2024 - Present',
+    year: 'Apr 2020 - Present',
     role: 'Staff Engineer',
     company: 'Conviva',
-    description: 'Leading AI initiatives with LLM features, advanced RAG pipelines, and orchestrating multi-agent systems for real-time streaming intelligence.',
-    tags: ['AI Agents', 'LLMs', 'RAG', 'System Design'],
+    details: [
+      "Lead the design and evolution of Conviva's enterprise AI engineering platform, building agentic workflows, intelligent coding experiences, and autonomous software engineering capabilities through custom AI agents and workflow orchestration.",
+      "Design multi-agent workflows that translate natural language requests into production-ready analytics dashboards, reports, and actionable engineering insights by orchestrating AI agents across enterprise data sources and business workflows.",
+      "Architect enterprise analytics platforms serving 200+ enterprise customers, powering revenue-critical video and application observability products while enabling multiple product verticals on a unified platform.",
+      "Led the architectural evolution of Conviva's analytics platform from a video-only solution to a unified platform supporting both Video Analytics and App Analytics, delivering the migration with zero customer downtime.",
+      "Led two large-scale backend data model migrations for the App Analytics platform, coordinating cross-regional engineering teams without introducing significant customer-facing regressions.",
+      "Extended the AI platform with integrations to collaboration platforms, LLM providers, and enterprise systems (Slack, Claude) while contributing to contextual AI capabilities through Model Context Protocol (MCP) and Retrieval-Augmented Generation (RAG).",
+      "Provide technical leadership across globally distributed engineering teams through architecture reviews, platform strategy, technical mentoring, and engineering best practices."
+    ],
+    tags: ['AI Agents', 'LLMs', 'RAG', 'MCP', 'System Design', 'Analytics'],
   },
   {
-    year: '2020 - 2024',
+    year: 'Aug 2015 - Apr 2020',
     role: 'Senior Software Engineer',
-    company: 'Conviva',
-    description: 'Architected critical real-time observability dashboards. Led global migration from Django legacy stacks to modern React systems, optimizing render speeds by 40%.',
-    tags: ['React', 'TypeScript', 'Django', 'Performance'],
-  },
-  {
-    year: '2015 - 2020',
-    role: 'Fullstack Engineer',
     company: 'Penser Analytics',
-    description: 'Designed and implemented end-to-end data products, built an intelligent chatbot assistant framework, and built high-performance Node.js GraphQL APIs.',
-    tags: ['Node.js', 'GraphQL', 'Chatbots', 'Databases'],
+    details: [
+      "Partnered closely with the CTO and CEO to shape product direction, technical strategy, architecture decisions, and engineering execution for the company's analytics platform.",
+      "Owned end-to-end product development across the stack—from product discovery and system design to frontend, backend, deployment, customer support, and production operations.",
+      "Spearheaded the migration of the flagship analytics platform from AngularJS to React, establishing a modern frontend architecture and reusable component ecosystem that accelerated feature development.",
+      "Designed and built interactive analytics dashboards and reusable visualization components, enabling enterprise customers to explore complex business metrics.",
+      "Developed scalable backend services and REST APIs using Node.js, improving application architecture through reusable services and shared libraries.",
+      "Built one of the company's early conversational chatbot experiences, enabling users to retrieve business insights through natural language interactions."
+    ],
+    tags: ['React', 'Node.js', 'AngularJS', 'Chatbots', 'API Design'],
   },
   {
-    year: '2014 - 2015',
+    year: 'Aug 2014 - Aug 2015',
     role: 'Software Engineer',
     company: 'Sportskeeda',
-    description: 'Created dynamic micro-sites serving millions of sports fans. Developed optimized live scoreboard widgets for Football and Cricket during high-traffic tournaments.',
-    tags: ['React.js', 'Realtime Data', 'High-Traffic Web'],
+    details: [
+      "Early adopter of React during its pre-1.0 beta releases, building one of the company's first React applications for real-time sports experiences and helping establish modern frontend development practices.",
+      "Designed and developed high-performance live scoring widgets for football and cricket, delivering real-time match updates with low-latency rendering during major sporting events.",
+      "Built reusable frontend components and application architecture that powered sports microsites across 30+ sports categories, accelerating feature development.",
+      "Improved application performance, browser compatibility, and responsive user experiences across desktop and mobile platforms."
+    ],
+    tags: ['React.js', 'Realtime Data', 'High-Traffic Web', 'Mobile Responsive'],
   },
   {
     year: '2013 - 2014',
-    role: 'Software Engineer Intern',
+    role: 'Software Engineering Intern',
     company: 'Applied Cognition Systems',
-    description: 'Researched single-page application frameworks using pure Vanilla JavaScript, utilizing local database stores (IndexedDB) and asynchronous Web Workers.',
-    tags: ['Vanilla JS', 'WebSockets', 'Web Workers', 'IndexedDB'],
+    details: [
+      "Completed a software engineering internship while pursuing an M.Sc. (Tech) in Embedded Systems, contributing to the development of browser-based applications using modern HTML5 technologies.",
+      "Contributed to the development of a healthcare platform, building browser-based applications that improved usability and responsiveness for healthcare workflows.",
+      "Developed reusable Single Page Application frameworks using Vanilla JavaScript before modern frontend frameworks became mainstream.",
+      "Built interactive web applications leveraging HTML5 APIs including IndexedDB, WebSockets, and Web Workers to deliver responsive offline-capable experiences."
+    ],
+    tags: ['Vanilla JS', 'WebSockets', 'Web Workers', 'IndexedDB', 'HTML5 APIs'],
   },
 ]
 
@@ -91,7 +109,7 @@ function Professional() {
                 Building <span>impactful</span> software
               </h1>
               <p className="lead-text">
-                Staff Engineer with <strong>10+ years</strong> of hands-on experience in the web ecosystem. 
+                Staff Engineer with <strong>12+ years</strong> of hands-on experience in the web ecosystem. 
                 Currently designing AI-driven analytics, advanced search pipelines, and agentic integrations at Conviva.
               </p>
               <div className="hero-actions">
@@ -142,7 +160,11 @@ function Professional() {
                       <span className="timeline-year">{item.year}</span>
                       <h3>{item.role}</h3>
                       <h4 className="timeline-company">{item.company}</h4>
-                      <p>{item.description}</p>
+                      <ul className="timeline-details">
+                        {item.details.map((detail, dIdx) => (
+                          <li key={dIdx}>{detail}</li>
+                        ))}
+                      </ul>
                       <div className="timeline-tags">
                         {item.tags.map((tag) => (
                           <span key={tag} className="timeline-tag">
@@ -162,16 +184,16 @@ function Professional() {
               </h2>
               <div className="education-grid">
                 <article className="education-card glass-panel-inner">
-                  <span className="degree-badge">Postgraduate</span>
-                  <h3>MSc Tech</h3>
+                  <span className="degree-badge">Postgraduate (2012 – 2014)</span>
+                  <h3>M.Sc. (Tech) – Embedded Systems</h3>
                   <p className="school">Manipal University</p>
-                  <p className="edu-desc">Advanced software engineering, distributed applications, and systems design.</p>
+                  <p className="edu-desc">Advanced software engineering, distributed systems, embedded architectures, and control logic.</p>
                 </article>
                 <article className="education-card glass-panel-inner">
-                  <span className="degree-badge">Graduate</span>
-                  <h3>Bachelor of Engineering</h3>
-                  <p className="school">KVG College of Engineering, Sullia</p>
-                  <p className="edu-desc">Computer Science &amp; Engineering core principles, algorithms, and logic.</p>
+                  <span className="degree-badge">Graduate (2008 – 2012)</span>
+                  <h3>Bachelor of Engineering – Electronics &amp; Communication</h3>
+                  <p className="school">K.V.G College of Engineering, Sullia</p>
+                  <p className="edu-desc">Signal processing, system automation, logic design, and basic computing principles.</p>
                 </article>
               </div>
             </section>

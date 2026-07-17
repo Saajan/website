@@ -813,6 +813,21 @@ h4 {
   line-height: 1.6;
 }
 
+.timeline-details {
+  list-style-type: disc;
+  margin: 0.85rem 0 0.85rem 1.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timeline-details li {
+  line-height: 1.55;
+}
+
+
 .timeline-tags {
   display: flex;
   flex-wrap: wrap;
