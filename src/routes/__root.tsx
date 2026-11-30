@@ -1,4 +1,4 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import appCss from '../styles.css?url'
 import type { ReactNode } from 'react'
 import { AmbientBackground } from '../components/AmbientBackground'
@@ -17,14 +17,23 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+
+  let theme: 'home' | 'professional' | 'personal' = 'home'
+  if (pathname.startsWith('/professional')) {
+    theme = 'professional'
+  } else if (pathname.startsWith('/personal')) {
+    theme = 'personal'
+  }
+
   return (
-    <html lang="en">
+    <html lang="en" data-theme={theme}>
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className={`theme-${theme}`}>
         <AmbientBackground />
-        <div className="app-container">
+        <div className={`app-container theme-${theme}`}>
           {children}
         </div>
         <Scripts />

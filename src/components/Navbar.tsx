@@ -8,7 +8,7 @@ export function Navbar() {
         <Link to="/" className="navbar-brand">
           <ChevronLeft className="back-chevron" size={16} />
           <span>saajan.</span>
-          <strong>work</strong>
+          <strong>me</strong>
         </Link>
         <div className="navbar-links">
           <Link

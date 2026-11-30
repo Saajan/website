@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Facebook, Heart, Instagram, Music, Twitter, MapPin } from 'lucide-react'
+import { Heart, Music, MapPin } from 'lucide-react'
+import { FacebookIcon, InstagramIcon, TwitterIcon } from '../components/BrandIcons'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MusicPlayer } from '../components/MusicPlayer'
@@ -61,7 +62,7 @@ function Personal() {
                     aria-label="Twitter"
                     className="artist-social-link twitter"
                   >
-                    <Twitter size={16} />
+                    <TwitterIcon size={16} />
                   </a>
                   <a
                     href="https://www.facebook.com/thebeatlog/"
@@ -70,7 +71,7 @@ function Personal() {
                     aria-label="Facebook"
                     className="artist-social-link facebook"
                   >
-                    <Facebook size={16} />
+                    <FacebookIcon size={16} />
                   </a>
                   <a
                     href="https://www.instagram.com/thebeatlog/"
@@ -79,7 +80,7 @@ function Personal() {
                     aria-label="Instagram"
                     className="artist-social-link instagram"
                   >
-                    <Instagram size={16} />
+                    <InstagramIcon size={16} />
                   </a>
                 </div>
               </div>
