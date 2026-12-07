@@ -1,15 +1,14 @@
 # Personal Website & Portfolio
 
-This repository contains the source code for Saajan's personal website, engineering blog, and portfolio.
+Source code for [saajan.me](https://saajan.me) — Saajan's personal website, engineering blog, and portfolio.
 
 ## Built With
-The website is engineered using the following modern web stack:
 
-* **Framework**: [TanStack Start](https://tanstack.com/router/v1/docs/start/overview) (full-stack framework built on TanStack Router)
-* **Language**: TypeScript & React 19
-* **Styling**: Vanilla CSS (Custom Glassmorphism, CSS keyframe animations, and HSL gradient overlays)
+* **Framework**: [React 19](https://react.dev/) + [TanStack Router](https://tanstack.com/router) (Vite SPA)
+* **Language**: TypeScript
+* **Styling**: Tailwind CSS v4, shadcn/ui, and custom editorial CSS
 * **Icons**: [Lucide React](https://lucide.dev/)
-* **Content Rendering**: React Markdown & Remark GFM
-* **Build System**: Vite
+* **Content**: React Markdown & Remark GFM
+* **Build Tool**: Vite 8
 * **Package Manager**: pnpm
-* **Hosting**: Vercel (running on Vercel Edge Serverless functions)
+* **Hosting**: Vercel (Static SPA)
