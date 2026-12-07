@@ -7,19 +7,17 @@ export function MusicPlayer() {
   const duration = 184 // 3:04
 
   useEffect(() => {
-    let interval: NodeJS.Timeout
-    if (isPlaying) {
-      interval = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= duration) {
-            setIsPlaying(false)
-            return 0
-          }
-          return prev + 1
-        })
-      }, 1000)
-    }
-    return () => clearInterval(interval)
+    if (!isPlaying) return
+    const interval = window.setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= duration) {
+          setIsPlaying(false)
+          return 0
+        }
+        return prev + 1
+      })
+    }, 1000)
+    return () => window.clearInterval(interval)
   }, [isPlaying, duration])
 
   const formatTime = (secs: number) => {

@@ -6,25 +6,10 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--surface-muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 }
 
 /* --- Theme Palette: Aqua Marine (#bcdbda) & Hot Brown (#693e2d) --- */
@@ -37,21 +22,16 @@
   --brown: #693e2d;
   --brown-deep: #4c2b1e;
   --brown-dark: #361e15;
-  --brown-soft: #85523e;
 
   /* Default (Professional / Aqua Marine editorial theme) */
   --bg: var(--aqua);
   --surface: rgba(238, 247, 246, 0.62);
-  --surface-hover: rgba(246, 251, 251, 0.78);
-  --surface-solid: #e4f2f1;
   --surface-inner: rgba(255, 255, 255, 0.44);
   --line: rgba(105, 62, 45, 0.14);
   --line-strong: rgba(105, 62, 45, 0.28);
   --text: #361e15;
   --muted: #6b493c;
   --primary-accent: #693e2d;
-  --pro-gradient: linear-gradient(135deg, #693e2d 0%, #8a543f 100%);
-  --per-accent: #bcdbda;
   --per-gradient: linear-gradient(135deg, #d7eceb 0%, #9dc7c6 100%);
   --font-display: 'Playfair Display', Georgia, serif;
   --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
@@ -62,21 +42,9 @@
   --foreground: #361e15;
   --card: rgba(242, 249, 248, 0.72);
   --card-foreground: #361e15;
-  --popover: #eef7f6;
-  --popover-foreground: #361e15;
   --primary: #693e2d;
-  --primary-foreground: #eef7f6;
-  --secondary: rgba(105, 62, 45, 0.08);
-  --secondary-foreground: #361e15;
-  --surface-muted: rgba(105, 62, 45, 0.07);
   --muted-foreground: #6b493c;
-  --accent: rgba(105, 62, 45, 0.09);
-  --accent-foreground: #361e15;
-  --destructive: #b42318;
-  --destructive-foreground: #fef3f2;
   --border: rgba(105, 62, 45, 0.18);
-  --input: rgba(105, 62, 45, 0.22);
-  --ring: #693e2d;
   --radius: 0.75rem;
 }
 
@@ -86,8 +54,6 @@ body.theme-personal,
 .app-container.theme-personal {
   --bg: var(--brown);
   --surface: rgba(54, 30, 21, 0.52);
-  --surface-hover: rgba(54, 30, 21, 0.68);
-  --surface-solid: #533022;
   --surface-inner: rgba(188, 219, 218, 0.06);
   --line: rgba(188, 219, 218, 0.18);
   --line-strong: rgba(188, 219, 218, 0.34);
@@ -99,10 +65,8 @@ body.theme-personal,
   --card: rgba(54, 30, 21, 0.58);
   --card-foreground: #eef7f6;
   --primary: #bcdbda;
-  --primary-foreground: #361e15;
   --muted-foreground: rgba(215, 236, 235, 0.78);
   --border: rgba(188, 219, 218, 0.22);
-  --ring: #bcdbda;
 }
 
 @layer base {
@@ -1367,12 +1331,6 @@ html[data-theme='personal'] ::-webkit-scrollbar-thumb:hover {
 @keyframes bounce-bar {
   0% { height: 10%; }
   100% { height: 100%; }
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(0.95); opacity: 0.5; }
-  50% { transform: scale(1.2); opacity: 0.2; }
-  100% { transform: scale(1.4); opacity: 0; }
 }
 
 /* --- Blog Pages (Aqua Marine + Hot Brown Editorial) --- */

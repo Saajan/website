@@ -1,15 +1,6 @@
-import { useRouterState } from '@tanstack/react-router'
+export type AppTheme = 'home' | 'professional' | 'personal'
 
-export function AmbientBackground() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname })
-  
-  let theme: 'home' | 'professional' | 'personal' = 'home'
-  if (pathname.startsWith('/professional')) {
-    theme = 'professional'
-  } else if (pathname.startsWith('/personal')) {
-    theme = 'personal'
-  }
-
+export function AmbientBackground({ theme }: { theme: AppTheme }) {
   return (
     <div className={`ambient-bg theme-${theme}`}>
       <div className="ambient-blob blob-1" />
