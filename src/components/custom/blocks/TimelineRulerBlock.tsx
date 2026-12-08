@@ -1,161 +1,146 @@
-import { cn } from "@/lib/utils";
-import { Check, ChevronsDown } from "lucide-react";
-import type React from "react";
-import { useCallback, useEffect, useRef } from "react";
+import { cn } from '@/lib/utils'
+import { ChevronsDown } from 'lucide-react'
+import type React from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import {
   useActiveIndex,
   usePrefersReducedMotion,
   useStepControls,
-} from "./timeline-scroll";
+} from './timeline-scroll'
 
 export interface TimelineRulerItem {
-  id: string | number;
-  /** The label on the ruler, such as `Apr 2026`. */
-  date: string;
-  /** Names the entry in the detail panel. */
-  title: string;
-  /** A headline figure, shown large. */
-  value?: React.ReactNode;
-  /** The caption under the figure, or the body text when there is no figure. */
-  description?: string;
-  /** Icon beside the title. */
-  icon?: React.ElementType;
-  /** Extra detail under the caption. */
-  content?: React.ReactNode;
-  /** A small badge above the title, such as `Launch` or `Q2`. */
-  tag?: string;
-  /** Subtitle badge beside the headline figure. */
-  delta?: string;
-  /** Short bullet points of what happened, shown as a checklist. */
-  highlights?: string[];
+  id: string | number
+  /** The label on the ruler, such as `2024-Now`. */
+  date: string
+  /** Role or title shown in the detail panel. */
+  title: string
+  /** Optional headline figure or project name. */
+  value?: React.ReactNode
+  /** Concise summary of the role. */
+  description?: string
+  /** Optional extra detail rendered beneath highlights. */
+  content?: React.ReactNode
+  /** Company or organization name. */
+  tag?: string
+  /** Short focus label beside the headline figure. */
+  delta?: string
+  /** Key accomplishments shown as a scannable list. */
+  highlights?: string[]
 }
 
 export interface TimelineRulerBlockProps {
-  items: TimelineRulerItem[];
-  /** The entry in focus on mount. */
-  defaultIndex?: number;
+  items: TimelineRulerItem[]
+  defaultIndex?: number
 }
 
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
+const HEIGHT = 480
+const ROW = 88
 
-/** Ruler height and row pitch, in px. The wave path below is drawn from them. */
-const HEIGHT = 528;
-const ROW = 96;
-
-/**
- * A date-ruler timeline. The labels slide past a fixed wavy rail, the one that
- * stops at the bulge is detailed on the right, and the round button steps on to
- * the next. Click a label, use the mouse wheel, arrow keys or drag to move.
- */
 export function TimelineRulerBlock({
   items,
   defaultIndex = 0,
 }: TimelineRulerBlockProps) {
-  const motion = !usePrefersReducedMotion();
-  const [active, setActive] = useActiveIndex(items.length, defaultIndex);
-  const hostRef = useRef<HTMLDivElement | null>(null);
-  const detailRef = useRef<HTMLDivElement>(null);
-  const step = useCallback((delta: number) => setActive(active + delta), [active, setActive]);
+  const motion = !usePrefersReducedMotion()
+  const [active, setActive] = useActiveIndex(items.length, defaultIndex)
+  const hostRef = useRef<HTMLDivElement | null>(null)
+  const detailRef = useRef<HTMLDivElement>(null)
+  const step = useCallback((delta: number) => setActive(active + delta), [active, setActive])
 
-  // The whole panel scrolls the ruler: mouse wheel, arrow keys and drag.
-  useStepControls(hostRef, { count: items.length, active, onStep: step });
+  useStepControls(hostRef, { count: items.length, active, onStep: step })
 
-  // Replay the detail's entrance whenever the entry changes.
-  const first = useRef(true);
+  const first = useRef(true)
   useEffect(() => {
     if (first.current) {
-      first.current = false;
-      return;
+      first.current = false
+      return
     }
-    if (!motion) return;
+    if (!motion) return
     const animation = detailRef.current?.animate(
       [
-        { opacity: 0, transform: "translateY(14px)", filter: "blur(4px)" },
-        { opacity: 1, transform: "translateY(0)", filter: "blur(0)" },
+        { opacity: 0, transform: 'translateY(10px)' },
+        { opacity: 1, transform: 'translateY(0)' },
       ],
-      { duration: 500, easing: EASE },
-    );
-    return () => animation?.cancel();
-  }, [active, motion]);
+      { duration: 280, easing: EASE },
+    )
+    return () => animation?.cancel()
+  }, [active, motion])
 
-  const item = items[active];
-  if (!item) return null;
-  const Icon = item.icon;
-  const hasValue = item.value !== undefined && item.value !== null;
+  const item = items[active]
+  if (!item) return null
+  const hasValue = item.value !== undefined && item.value !== null
 
   return (
     <div
       ref={hostRef}
       tabIndex={0}
       role="group"
-      aria-label="Timeline ruler"
-      className="@container/timeline relative w-full touch-pan-x overflow-hidden rounded-3xl border border-border bg-card text-card-foreground outline-none select-none focus-visible:ring-2 focus-visible:ring-primary/50"
+      aria-label="Career timeline ruler"
+      className="timeline-stage @container/timeline relative w-full touch-pan-x outline-none select-none focus-visible:ring-2 focus-visible:ring-primary/50"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_75%_50%,color-mix(in_oklab,var(--primary)_8%,transparent),transparent)]" />
-
-      <div className="relative flex flex-col items-center @xl/timeline:flex-row @xl/timeline:items-center @xl/timeline:justify-center @xl/timeline:gap-6 @3xl/timeline:gap-12">
-        {/* The ruler: labels move, the rail and button stay put. */}
-        <div className="relative w-[264px] shrink-0 overflow-hidden" style={{ height: HEIGHT }}>
-          <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_24%,black_76%,transparent)]">
+      <div className="relative flex flex-col items-center gap-8 @2xl/timeline:flex-row @2xl/timeline:items-start @2xl/timeline:gap-14">
+        {/* Interactive date ruler */}
+        <div className="relative w-[248px] shrink-0 overflow-hidden" style={{ height: HEIGHT }}>
+          <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]">
             <div
-              className="absolute top-0 left-0 w-[154px]"
+              className="absolute top-0 left-0 w-[144px]"
               style={{
                 transform: `translateY(${HEIGHT / 2 - (active + 0.5) * ROW}px)`,
-                transition: motion ? `transform 650ms ${EASE}` : "none",
+                transition: motion ? `transform 420ms ${EASE}` : 'none',
               }}
             >
               {items.map((entry, index) => {
-                const distance = Math.abs(index - active);
-                const current = distance === 0;
+                const distance = Math.abs(index - active)
+                const current = distance === 0
                 return (
                   <button
                     key={entry.id}
                     type="button"
                     onClick={() => setActive(index)}
-                    aria-current={current ? "true" : undefined}
-                    className="flex w-full items-center justify-end gap-3 outline-none"
+                    aria-current={current ? 'true' : undefined}
+                    className="flex w-full cursor-pointer items-center justify-end gap-3 outline-none"
                     style={{ height: ROW }}
                   >
                     <span
                       className={cn(
-                        "font-medium whitespace-nowrap transition-all duration-500",
+                        'whitespace-nowrap tabular-nums transition-[color,opacity] duration-200',
                         current
-                          ? "text-xl font-semibold text-foreground"
+                          ? 'text-[var(--text-body)] font-semibold text-foreground'
                           : distance === 1
-                            ? "text-base text-muted-foreground"
-                            : "text-sm text-muted-foreground/60",
+                            ? 'text-[var(--text-sm)] font-medium text-muted-foreground'
+                            : 'text-[var(--text-sm)] font-normal text-muted-foreground/65',
                       )}
                     >
                       {entry.date}
                     </span>
                     <span
-                      aria-hidden
+                      aria-hidden="true"
                       className={cn(
-                        "h-px transition-all duration-500",
+                        'h-px transition-[width,background-color] duration-200',
                         current
-                          ? "w-9 bg-foreground"
+                          ? 'w-9 bg-foreground'
                           : distance === 1
-                            ? "w-6 bg-border"
-                            : "w-4 bg-border/60",
+                            ? 'w-6 bg-border'
+                            : 'w-4 bg-border/60',
                       )}
                     />
                   </button>
-                );
+                )
               })}
             </div>
 
             <svg
-              aria-hidden
-              width={96}
+              aria-hidden="true"
+              width={92}
               height={HEIGHT}
-              viewBox={`0 0 96 ${HEIGHT}`}
-              className="pointer-events-none absolute top-0 left-[158px]"
+              viewBox={`0 0 92 ${HEIGHT}`}
+              className="pointer-events-none absolute top-0 left-[148px]"
             >
               <path
-                d={`M32 0V${HEIGHT / 2 - 86}C32 ${HEIGHT / 2 - 46} 10 ${HEIGHT / 2 - 46} 10 ${HEIGHT / 2}C10 ${HEIGHT / 2 + 46} 32 ${HEIGHT / 2 + 46} 32 ${HEIGHT / 2 + 86}V${HEIGHT}`}
+                d={`M30 0V${HEIGHT / 2 - 80}C30 ${HEIGHT / 2 - 42} 10 ${HEIGHT / 2 - 42} 10 ${HEIGHT / 2}C10 ${HEIGHT / 2 + 42} 30 ${HEIGHT / 2 + 42} 30 ${HEIGHT / 2 + 80}V${HEIGHT}`}
                 fill="none"
                 strokeWidth={1.5}
-                className="stroke-foreground/70"
+                className="stroke-foreground/65"
               />
             </svg>
           </div>
@@ -163,81 +148,47 @@ export function TimelineRulerBlock({
           <button
             type="button"
             onClick={() => setActive(active === items.length - 1 ? 0 : active + 1)}
-            aria-label={active === items.length - 1 ? "Back to the first entry" : "Next entry"}
-            className="absolute top-1/2 left-[200px] flex size-14 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-[0_0_30px_-6px_color-mix(in_oklab,var(--primary)_50%,transparent)] backdrop-blur-md outline-none transition-transform duration-300 hover:scale-105 focus-visible:ring-2 focus-visible:ring-primary active:scale-95"
+            aria-label={active === items.length - 1 ? 'Return to latest role' : 'Next role'}
+            className="absolute top-1/2 left-[188px] flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground outline-none transition-[transform,background-color] duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-primary active:scale-95"
           >
-            <ChevronsDown aria-hidden className="size-6" />
+            <ChevronsDown aria-hidden="true" className="size-5" />
           </button>
         </div>
 
-        {/* Detail for the entry in focus. */}
-        <div
-          ref={detailRef}
-          aria-live="polite"
-          className="min-w-0 px-6 pb-8 @xl/timeline:w-full @xl/timeline:max-w-lg @xl/timeline:flex-none @xl/timeline:px-0 @xl/timeline:py-8"
-        >
-          <div className="flex items-center justify-between gap-3">
-            {item.tag ? (
-              <span className="rounded-full bg-[color-mix(in_oklab,var(--primary)_14%,transparent)] px-2.5 py-1 text-xs font-medium tracking-wide text-primary">
-                {item.tag}
-              </span>
-            ) : (
-              <span />
-            )}
-            <span className="font-mono text-xs text-muted-foreground tabular-nums">
-              {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+        {/* Focused role details */}
+        <div ref={detailRef} aria-live="polite" className="min-w-0 flex-1 py-2">
+          <div className="timeline-meta-line">
+            <span className="timeline-company">{item.tag ?? ''}</span>
+            <span className="timeline-position-count">
+              Role {active + 1} of {items.length}
             </span>
           </div>
 
-          <div className="mt-4 flex items-center gap-3">
-            {Icon ? (
-              <span className="flex size-11 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--primary)_16%,transparent)] text-primary">
-                <Icon aria-hidden className="size-5" />
-              </span>
-            ) : null}
-            <h3 className="text-lg font-semibold tracking-tight text-foreground">
-              {item.title}
-            </h3>
-          </div>
-
-          {hasValue && (
-            <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <p className="text-5xl font-semibold tracking-tight text-foreground tabular-nums @xl/timeline:text-6xl">
-                {item.value}
-              </p>
-              {item.delta && (
-                <span className="rounded-md bg-[color-mix(in_oklab,var(--primary)_14%,transparent)] px-2 py-0.5 text-sm font-medium text-primary tabular-nums">
-                  {item.delta}
-                </span>
-              )}
+          {hasValue ? (
+            <div className="timeline-headline-row">
+              <p className="timeline-metric">{item.value}</p>
+              {item.delta ? <span className="timeline-delta">{item.delta}</span> : null}
             </div>
-          )}
-          {item.description && (
-            <p
-              className={cn(
-                "text-muted-foreground",
-                hasValue ? "mt-2 text-base font-medium" : "mt-4 max-w-md text-sm/6",
-              )}
-            >
-              {item.description}
-            </p>
-          )}
+          ) : null}
 
-          {item.highlights && item.highlights.length > 0 && (
-            <ul className="m-0 mt-5 grid list-none gap-2 p-0">
+          <h3 className="timeline-role-title">{item.title}</h3>
+
+          {item.description ? <p className="timeline-desc">{item.description}</p> : null}
+
+          {item.highlights && item.highlights.length > 0 ? (
+            <ul className="timeline-highlights">
               {item.highlights.map((line) => (
-                <li key={line} className="flex items-start gap-2.5 text-sm/6 text-foreground/90">
-                  <span className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--primary)_16%,transparent)] text-primary">
-                    <Check aria-hidden className="size-3" />
-                  </span>
-                  {line}
+                <li key={line} className="timeline-highlight-item">
+                  <span className="timeline-highlight-dot" aria-hidden="true" />
+                  <span>{line}</span>
                 </li>
               ))}
             </ul>
-          )}
-          {item.content && <div className="mt-4 text-sm">{item.content}</div>}
+          ) : null}
+
+          {item.content ? <div className="timeline-stack-line">{item.content}</div> : null}
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,6 +1,6 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState, type MouseEvent } from 'react'
-import { Code2, Heart } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -8,79 +8,87 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   const navigate = useNavigate()
-  const [expandingPanel, setExpandingPanel] = useState<'professional' | 'personal' | null>(null)
-  const [slidingPanel, setSlidingPanel] = useState<'professional' | 'personal' | null>(null)
+  const [selectedPanel, setSelectedPanel] = useState<'professional' | 'personal' | null>(null)
 
-  const handlePanelClick = (panel: 'professional' | 'personal', to: '/professional' | '/personal') =>
+  const handlePanelClick =
+    (panel: 'professional' | 'personal', to: '/professional' | '/personal') =>
     (event: MouseEvent) => {
       event.preventDefault()
-      if (expandingPanel || slidingPanel) return
-      setExpandingPanel(panel)
-      setSlidingPanel(panel)
-      window.setTimeout(() => navigate({ to }), 560)
+      if (selectedPanel) return
+
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      if (prefersReduced) {
+        navigate({ to })
+        return
+      }
+
+      setSelectedPanel(panel)
+      window.setTimeout(() => navigate({ to }), 340)
     }
 
-  const professionalClasses = [
-    'home-card',
-    'home-card-professional',
-    expandingPanel === 'professional' ? 'is-expanding' : '',
-    expandingPanel === 'personal' ? 'is-fading' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-
-  const personalClasses = [
-    'home-card',
-    'home-card-personal',
-    expandingPanel === 'personal' ? 'is-expanding' : '',
-    expandingPanel === 'professional' ? 'is-fading' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-
   return (
-    <main className={`home-layout ${slidingPanel ? 'is-sliding' : ''}`}>
-      <Link to="/professional" className={professionalClasses} onClick={handlePanelClick('professional', '/professional')}>
-        <div className="home-card-glow" />
-        <div className="home-corner home-corner-tl" />
-        <div className="home-corner home-corner-br" />
-        <div className="home-card-content">
-          <div className="home-icon-shell">
-            <Code2 className="home-icon" />
-          </div>
-          <h1>Professional</h1>
-          <p>Skills, experience and projects</p>
+    <main className="home-layout">
+      <h1 className="sr-only">Saajan, Staff Software Engineer and Electronic Music Producer</h1>
+
+      <Link
+        to="/professional"
+        className={`home-portal home-portal-professional ${selectedPanel === 'personal' ? 'is-fading' : ''}`}
+        onClick={handlePanelClick('professional', '/professional')}
+      >
+        <div className="home-portal-top">
+          <span className="home-brand-mark">saajan.me</span>
+        </div>
+
+        <div className="home-portal-body">
+          <h2 className="home-portal-title">Professional</h2>
+          <p className="home-portal-copy">
+            Staff Software Engineer architecting AI agent platforms, React systems, and resilient web services.
+          </p>
+        </div>
+
+        <div className="home-portal-action">
+          <span>Enter engineering work</span>
+          <ArrowRight size={20} className="home-portal-arrow" aria-hidden="true" />
         </div>
       </Link>
 
-      <Link to="/personal" className={personalClasses} onClick={handlePanelClick('personal', '/personal')}>
-        <div className="home-card-glow" />
-        <div className="home-corner home-corner-tr" />
-        <div className="home-corner home-corner-bl" />
-        <div className="home-card-content">
-          <div className="home-icon-shell">
-            <Heart className="home-icon" />
-          </div>
-          <h1>Personal</h1>
-          <p>Music, life and more</p>
+      <Link
+        to="/personal"
+        className={`home-portal home-portal-personal ${selectedPanel === 'professional' ? 'is-fading' : ''}`}
+        onClick={handlePanelClick('personal', '/personal')}
+      >
+        <div className="home-portal-top">
+          <span className="home-portal-place">Sullia, Karnataka</span>
+        </div>
+
+        <div className="home-portal-body">
+          <h2 className="home-portal-title">Personal</h2>
+          <p className="home-portal-copy">
+            Melodic techno mixes, DJing as half of The Beatlog, and quiet coastal hills in the Western Ghats.
+          </p>
+        </div>
+
+        <div className="home-portal-action">
+          <span>Enter music and life</span>
+          <ArrowRight size={20} className="home-portal-arrow" aria-hidden="true" />
         </div>
       </Link>
-      <div className="home-divider" />
-      {slidingPanel === 'professional' ? (
+
+      {selectedPanel === 'professional' ? (
         <div className="home-slide home-slide-professional" aria-hidden="true">
           <div className="home-slide-content">
-            <p>Professional</p>
-            <h2>Building impactful software</h2>
-            <span>Skills, experience and projects</span>
+            <h2>Systems built to reason and scale</h2>
           </div>
         </div>
       ) : null}
-      {slidingPanel === 'personal' ? (
+
+      {selectedPanel === 'personal' ? (
         <div className="home-slide home-slide-personal" aria-hidden="true">
           <div className="home-slide-content">
-            <p>Personal</p>
             <h2>Beyond the code</h2>
-            <span>Music, life and more</span>
           </div>
         </div>
       ) : null}

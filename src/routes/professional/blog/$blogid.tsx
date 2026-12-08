@@ -1,8 +1,8 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { BookOpen, CalendarDays } from 'lucide-react'
-import { getPostBySlug } from '../../../blog/professional/posts'
+import { ArrowLeft } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { getPostBySlug } from '../../../blog/professional/posts'
 
 export const Route = createFileRoute('/professional/blog/$blogid')({
   component: ProfessionalBlogPost,
@@ -13,44 +13,42 @@ function ProfessionalBlogPost() {
   const post = getPostBySlug(blogid)
 
   return (
-    <>
-      <section className="hero-section">
-        <p className="eyebrow"><BookOpen size={16} /> Blog</p>
-        <h1>
-          {post?.title ?? 'Post not found'}
-        </h1>
-        <p>
-          <span className="post-meta">
-            <CalendarDays size={16} />
-            {post?.date ?? '—'}
-          </span>
-        </p>
-      </section>
+    <article className="blog-page shell">
+      <Link to="/professional/blog" className="article-back-link">
+        <ArrowLeft size={16} aria-hidden="true" />
+        <span>All engineering notes</span>
+      </Link>
 
-      <section className="content-section">
-        {post ? (
-          <div className="markdown">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
+      <header className="article-header">
+        <h1>{post?.title ?? 'Post not found'}</h1>
+        {post ? <p className="article-date">Published {post.date}</p> : null}
+      </header>
+
+      {post ? (
+        <div className="markdown">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
             components={{
               a: ({ href, children, ...rest }) => (
                 <a href={href} target="_blank" rel="noreferrer" {...rest}>
                   {children}
                 </a>
               ),
-              // The page hero already shows the title.
               h1: ({ children }) => <h2>{children}</h2>,
             }}
           >
             {post.raw}
           </ReactMarkdown>
-          </div>
-        ) : (
-          <p className="post-missing">
-            Could not find this post. Go back to the <Link to="/professional/blog" className="section-link">blog index</Link>.
-          </p>
-        )}
-      </section>
-    </>
+        </div>
+      ) : (
+        <p className="editorial-band-intro">
+          Could not find this post. Return to the{' '}
+          <Link to="/professional/blog" className="text-action-link">
+            blog index
+          </Link>
+          .
+        </p>
+      )}
+    </article>
   )
 }

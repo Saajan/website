@@ -1,21 +1,9 @@
+import { useState } from 'react'
 import { Link, Outlet, createFileRoute, useRouterState } from '@tanstack/react-router'
-import {
-  ArrowRight,
-  Award,
-  BarChart3,
-  BookOpen,
-  Briefcase,
-  Calendar,
-  Code2,
-  Cpu,
-  Layers,
-  Mail,
-  Rocket,
-  Sparkles,
-  Trophy,
-} from 'lucide-react'
+import { ArrowRight, Mail } from 'lucide-react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { posts } from '../blog/professional/posts'
 import {
   TimelineRulerBlock,
   type TimelineRulerItem,
@@ -25,10 +13,18 @@ export const Route = createFileRoute('/professional')({
   component: Professional,
 })
 
-const skillCategories = [
+interface SkillCategory {
+  id: string
+  title: string
+  description: string
+  skills: string[]
+}
+
+const skillCategories: SkillCategory[] = [
   {
-    title: 'AI Platforms',
-    description: 'Agentic workflows, tool execution, evaluations, and retrieval pipelines',
+    id: 'ai',
+    title: 'AI platforms',
+    description: 'Agentic workflows, sandboxed tool execution, evaluations, and retrieval pipelines.',
     skills: [
       'Pi Coding Agent',
       'Google ADK',
@@ -41,8 +37,9 @@ const skillCategories = [
     ],
   },
   {
+    id: 'frontend',
     title: 'Frontend',
-    description: 'Reusable component systems, data visualization, and E2E testing',
+    description: 'Reusable component systems, analytics visualizations, and end-to-end testing.',
     skills: [
       'React',
       'TypeScript',
@@ -57,8 +54,9 @@ const skillCategories = [
     ],
   },
   {
-    title: 'Backend & Data',
-    description: 'Node.js & Python services, APIs, real-time sockets, and job queues',
+    id: 'backend',
+    title: 'Backend and data',
+    description: 'Node.js and Python services, APIs, real-time sockets, and background job queues.',
     skills: [
       'Node.js',
       'Koa',
@@ -75,8 +73,9 @@ const skillCategories = [
     ],
   },
   {
-    title: 'Platform & Delivery',
-    description: 'Cloud infrastructure, CI/CD automation, troubleshooting, and observability',
+    id: 'platform',
+    title: 'Platform and delivery',
+    description: 'Cloud infrastructure, CI/CD automation, production troubleshooting, and observability.',
     skills: [
       'AWS EC2',
       'S3',
@@ -93,35 +92,26 @@ const skillCategories = [
   },
 ]
 
-const renderTags = (tags: string[]) => (
-  <div className="timeline-tags">
-    {tags.map((tag) => (
-      <span key={tag} className="timeline-tag">
-        {tag}
-      </span>
-    ))}
-  </div>
-)
+const renderStackLine = (items: string[]) => items.join(' · ')
 
 const careerMilestones: TimelineRulerItem[] = [
   {
     id: 'conviva-staff',
-    date: '2024 – Now',
+    date: '2024-Now',
     tag: 'Conviva',
     title: 'Staff Engineer',
-    icon: Sparkles,
     value: 'Nexa',
-    delta: 'AI Agent Platform',
+    delta: 'AI agent platform',
     description:
-      "Production AI agent platform for analytics reports, shared orchestration, and cross-regional full-stack architecture.",
+      'Production AI agent platform for analytics reports, shared orchestration, and cross-regional full-stack architecture.',
     highlights: [
-      "Lead architecture and development for Nexa; built the workflow prototype informing migration from Google ADK to the Pi Coding Agent harness",
+      'Lead architecture and development for Nexa; built the workflow prototype informing migration from Google ADK to the Pi Coding Agent harness',
       'Helped build a shared orchestration framework across web, Slack, and Microsoft Teams with BullMQ scheduled reports and email delivery',
       'Set up sandboxed workspaces for agent runs to isolate tool execution and generated files from the host and other runs',
       'Built a RAG documentation service, agent evaluations, and execution tracing to measure answer quality and diagnose tool failures',
-      'Served as customer zero for AEI (Agentic Analytics); own React/TypeScript/Node/Koa architecture across India, US & China and support SOC 2 / ISO audit readiness',
+      'Served as customer zero for AEI (Agentic Analytics); own React/TypeScript/Node/Koa architecture across India, US, and China and support SOC 2 / ISO audit readiness',
     ],
-    content: renderTags([
+    content: renderStackLine([
       'Pi Coding Agent',
       'Google ADK',
       'RAG',
@@ -134,30 +124,28 @@ const careerMilestones: TimelineRulerItem[] = [
   },
   {
     id: 'conviva-senior',
-    date: '2020 – 2024',
+    date: '2020-2024',
     tag: 'Conviva',
     title: 'Senior Software Engineer',
-    icon: Layers,
     value: 'Zero',
-    delta: 'Downtime Migration',
+    delta: 'Downtime migration',
     description:
-      'Unified Video & App Analytics migration, core dashboards, docs CI/CD, and monolith decomposition.',
+      'Unified Video and App Analytics migration, core dashboards, documentation CI/CD, and monolith decomposition.',
     highlights: [
       'Extended Video Analytics to support App Analytics by reusing React components and adding a server-side schema adapter with zero customer downtime',
-      "Set up Conviva's documentation suite and built a CI/CD pipeline on Vercel to automate deployments",
+      'Set up Conviva documentation suite and built a CI/CD pipeline on Vercel to automate deployments',
       'Built core Video Analytics dashboard features using React, Redux-Saga, and Node.js in partnership with Product',
       'Helped migrate a legacy Django monolith into independently deployed services with automated CI/CD',
     ],
-    content: renderTags(['React', 'Redux-Saga', 'Node.js', 'Django', 'Vercel', 'CI/CD']),
+    content: renderStackLine(['React', 'Redux-Saga', 'Node.js', 'Django', 'Vercel', 'CI/CD']),
   },
   {
     id: 'penser-senior',
-    date: '2017 – 2020',
+    date: '2017-2020',
     tag: 'Penser Analytics',
     title: 'Senior Software Engineer',
-    icon: Rocket,
     value: 'Sherlock',
-    delta: 'Analytics Platform',
+    delta: 'Analytics platform',
     description:
       'Enterprise analytics platform architecture, AngularJS-to-React migration, and shared Node.js services.',
     highlights: [
@@ -166,16 +154,15 @@ const careerMilestones: TimelineRulerItem[] = [
       'Built a shared Node.js API framework and helped move the monolith toward separately deployed services with automated CI/CD',
       'Contributed to a chatbot surfacing analytics insights using Microsoft Bot Framework',
     ],
-    content: renderTags(['React', 'AngularJS', 'Node.js', 'CI/CD', 'Bot Framework']),
+    content: renderStackLine(['React', 'AngularJS', 'Node.js', 'CI/CD', 'Bot Framework']),
   },
   {
     id: 'penser-se2',
-    date: '2015 – 2017',
+    date: '2015-2017',
     tag: 'Penser Analytics',
     title: 'Software Engineer II',
-    icon: BarChart3,
-    value: '2 yrs',
-    delta: 'Full-Stack & APIs',
+    value: 'Full-stack',
+    delta: 'Data exploration and APIs',
     description:
       'Interactive data-exploration dashboards and multi-stack REST APIs across Node.js and Python.',
     highlights: [
@@ -183,16 +170,15 @@ const careerMilestones: TimelineRulerItem[] = [
       'Designed REST endpoints with Node.js, Koa, Express, Sequelize, and MySQL',
       'Contributed to backend service development with Python, Django, and Flask',
     ],
-    content: renderTags(['Node.js', 'Koa', 'Express', 'Sequelize', 'MySQL', 'Django', 'Flask']),
+    content: renderStackLine(['Node.js', 'Koa', 'Express', 'Sequelize', 'MySQL', 'Django', 'Flask']),
   },
   {
     id: 'sportskeeda',
-    date: '2014 – 2015',
+    date: '2014-2015',
     tag: 'Sportskeeda',
     title: 'Software Engineer',
-    icon: Trophy,
-    value: '30+',
-    delta: 'Sports Microsites',
+    value: '30+ sites',
+    delta: 'Realtime sports web',
     description:
       'Responsive sports microsites, real-time React live scoreboards, and internal publishing tools.',
     highlights: [
@@ -200,153 +186,239 @@ const careerMilestones: TimelineRulerItem[] = [
       'Built React-based live scoreboards for football and cricket with real-time updates and low-latency rendering',
       'Developed internal editorial and publishing tools using WordPress, PHP, and MySQL',
     ],
-    content: renderTags(['React', 'Realtime Data', 'WordPress', 'PHP', 'MySQL']),
+    content: renderStackLine(['React', 'Realtime Data', 'WordPress', 'PHP', 'MySQL']),
   },
   {
     id: 'applied-cognition',
-    date: '2013 – 2014',
+    date: '2013-2014',
     tag: 'Applied Cognition Systems',
     title: 'Software Engineering Intern',
-    icon: Cpu,
-    value: 'HTML5',
-    delta: 'Vanilla JS SPA',
+    value: 'HTML5 SPA',
+    delta: 'Vanilla JS framework',
     description:
-      'Custom Vanilla JS SPA framework for interactive healthcare apps and responsive web sites.',
+      'Custom Vanilla JS single-page application framework for interactive healthcare apps and responsive sites.',
     highlights: [
       'Built a vanilla JavaScript framework for single-page applications using IndexedDB, WebSockets, and Web Workers for interactive healthcare applications',
       'Developed and customized responsive WordPress sites and reusable content components',
     ],
-    content: renderTags(['Vanilla JS', 'IndexedDB', 'WebSockets', 'Web Workers', 'WordPress']),
+    content: renderStackLine(['Vanilla JS', 'IndexedDB', 'WebSockets', 'Web Workers', 'WordPress']),
   },
 ]
 
 function Professional() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const isInBlog = pathname.startsWith('/professional/blog')
+  const [selectedStack, setSelectedStack] = useState<string>('all')
+
+  const visibleCategories =
+    selectedStack === 'all'
+      ? skillCategories
+      : skillCategories.filter((category) => category.id === selectedStack)
+
+  const recentPosts = posts.slice().sort((a, b) => b.date.localeCompare(a.date))
 
   return (
     <>
       <Navbar />
-      <main className={`page page-professional ${isInBlog ? 'page-blog' : ''}`}>
+      <main className="page-main">
         {isInBlog ? (
-          <div className="blog-outlet-wrapper">
-            <Outlet />
-          </div>
+          <Outlet />
         ) : (
           <>
-            <section className="hero-section glass-panel">
-              <div className="section-glow-glow pro-glow" />
-              <p className="eyebrow">
-                <Code2 size={15} /> Staff Software Engineer | Full-Stack &amp; AI Platforms
-              </p>
-              <h1>
-                Building <span>impactful</span> software
-              </h1>
-              <p className="lead-text">
-                Staff Software Engineer with <strong>12+ years</strong> building enterprise products
-                and platforms across React and TypeScript frontends, Node.js services, and shared
-                infrastructure. Currently focused on building agentic systems end to end, from
-                orchestration, tools, and retrieval to user-facing workflows and production
-                operations.
-              </p>
-              <div className="hero-actions">
-                <a href="mailto:saajan.sn@gmail.com" className="primary-cta-btn">
-                  <Mail size={16} /> Get in Touch
-                </a>
-                <Link to="/professional/blog" className="secondary-cta-btn">
-                  <BookOpen size={16} /> Read Engineering Blog{' '}
-                  <ArrowRight size={14} className="hover-arrow" />
-                </Link>
+            <section className="pro-hero">
+              <div className="pro-hero-inner shell">
+                <div className="pro-hero-copy">
+                  <h1>Systems built to reason and scale</h1>
+                  <p className="pro-hero-summary">
+                    Staff Software Engineer with 12+ years shipping React frontends, Node.js
+                    platforms, and production AI agent workflows at Conviva.
+                  </p>
+                  <div className="pro-hero-cta-wrap">
+                    <a href="mailto:saajan.sn@gmail.com" className="primary-cta">
+                      <Mail size={18} aria-hidden="true" />
+                      <span>Get in touch</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pro-hero-media" aria-hidden="true">
+                <img
+                  src="/images/hero-architecture.jpg"
+                  alt="Interlocking bronze and frosted sea-glass architectural structure"
+                />
+                <div className="pro-hero-scrim" />
               </div>
             </section>
 
-            <section className="content-section glass-panel">
-              <h2>
-                <Layers size={18} /> Technical Skills
-              </h2>
-              <div className="skills-categorized-grid">
-                {skillCategories.map((cat) => (
-                  <div key={cat.title} className="skill-cat-card">
-                    <h4>{cat.title}</h4>
-                    <p className="skill-cat-desc">{cat.description}</p>
-                    <div className="chips">
-                      {cat.skills.map((skill) => (
-                        <span key={skill} className="skill-chip">
-                          {skill}
-                        </span>
-                      ))}
+            <section className="editorial-band editorial-band-tinted">
+              <div className="shell">
+                <div className="editorial-band-header">
+                  <div>
+                    <h2>Career journey</h2>
+                    <p className="editorial-band-intro">
+                      Scroll, drag, or click any year on the ruler to inspect each role across 12+
+                      years of engineering work.
+                    </p>
+                  </div>
+                </div>
+                <TimelineRulerBlock items={careerMilestones} defaultIndex={0} />
+              </div>
+            </section>
+
+            <section className="editorial-band">
+              <div className="shell">
+                <div className="editorial-band-header">
+                  <div>
+                    <h2>Technical stack</h2>
+                    <p className="editorial-band-intro">
+                      End-to-end architecture across agent orchestration, TypeScript interfaces,
+                      distributed services, and cloud delivery.
+                    </p>
+                  </div>
+
+                  <div className="segmented-tabs" role="tablist" aria-label="Filter technical stack">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={selectedStack === 'all'}
+                      className="segmented-tab"
+                      onClick={() => setSelectedStack('all')}
+                    >
+                      All domains
+                    </button>
+                    {skillCategories.map((category) => (
+                      <button
+                        key={category.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selectedStack === category.id}
+                        className="segmented-tab"
+                        onClick={() => setSelectedStack(category.id)}
+                      >
+                        {category.title}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="stack-ledger" role="tabpanel">
+                  {visibleCategories.map((category) => (
+                    <div key={category.id} className="stack-row">
+                      <div className="stack-domain">
+                        <h3>{category.title}</h3>
+                        <p>{category.description}</p>
+                      </div>
+                      <p className="stack-items">
+                        {category.skills.map((skill, idx) => (
+                          <span key={skill}>
+                            {idx > 0 ? (
+                              <span className="stack-sep" aria-hidden="true">
+                                ·
+                              </span>
+                            ) : null}
+                            {skill}
+                          </span>
+                        ))}
+                      </p>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </section>
 
-            <section className="content-section glass-panel">
-              <h2>
-                <Calendar size={18} /> Career Journey
-              </h2>
-              <TimelineRulerBlock items={careerMilestones} defaultIndex={0} />
-            </section>
+            <section className="editorial-band editorial-band-tinted">
+              <div className="shell">
+                <div className="editorial-band-header">
+                  <h2>Recognition and education</h2>
+                </div>
 
-            <section className="content-section glass-panel">
-              <h2>
-                <Award size={18} /> Awards &amp; Recognition
-              </h2>
-              <div className="education-grid">
-                <article className="education-card glass-panel-inner">
-                  <div className="education-header">
-                    <span className="degree-badge">Hackathon</span>
-                    <span className="education-year">2022</span>
+                <div className="credentials-grid">
+                  <div>
+                    <p className="credentials-col-title">Honors</p>
+                    <article className="credential-row">
+                      <p className="credential-meta">2022 · Conviva</p>
+                      <h3>Conviva Engineering Hackathon, 2nd Place</h3>
+                      <p className="credential-desc">
+                        Recognized for engineering execution and rapid product prototyping.
+                      </p>
+                    </article>
+                    <article className="credential-row">
+                      <p className="credential-meta">2021 · Conviva</p>
+                      <h3>Conviva Engineering Hackathon, 3rd Place</h3>
+                      <p className="credential-desc">
+                        Awarded for creative technical delivery during the annual engineering
+                        hackathon.
+                      </p>
+                    </article>
                   </div>
-                  <h3>Conviva Engineering Hackathon — 2nd Place</h3>
-                  <p className="school">Conviva</p>
-                  <p className="edu-desc">
-                    Recognized for innovative engineering solutions and rapid product prototyping.
-                  </p>
-                </article>
-                <article className="education-card glass-panel-inner">
-                  <div className="education-header">
-                    <span className="degree-badge">Hackathon</span>
-                    <span className="education-year">2021</span>
+
+                  <div>
+                    <p className="credentials-col-title">Education</p>
+                    <article className="credential-row">
+                      <p className="credential-meta">2012-2014 · Manipal University</p>
+                      <h3>M.Sc. (Tech), Embedded Systems</h3>
+                      <p className="credential-desc">
+                        Distributed systems, software engineering, embedded architectures, and
+                        control logic.
+                      </p>
+                    </article>
+                    <article className="credential-row">
+                      <p className="credential-meta">2008-2012 · K.V.G. College of Engineering</p>
+                      <h3>B.E., Electronics and Communication</h3>
+                      <p className="credential-desc">
+                        Signal processing, system automation, logic design, and core engineering
+                        fundamentals.
+                      </p>
+                    </article>
                   </div>
-                  <h3>Conviva Engineering Hackathon — 3rd Place</h3>
-                  <p className="school">Conviva</p>
-                  <p className="edu-desc">
-                    Awarded for creative technical execution during the annual engineering hackathon.
-                  </p>
-                </article>
+                </div>
               </div>
             </section>
 
-            <section className="content-section glass-panel">
-              <h2>
-                <Briefcase size={18} /> Education
-              </h2>
-              <div className="education-grid">
-                <article className="education-card glass-panel-inner">
-                  <div className="education-header">
-                    <span className="degree-badge">Postgraduate</span>
-                    <span className="education-year">2012 – 2014</span>
+            <section className="editorial-band">
+              <div className="shell">
+                <div className="editorial-band-header">
+                  <div>
+                    <h2>Engineering notes</h2>
+                    <p className="editorial-band-intro">
+                      Practical write-ups on React architecture, system boundaries, and building
+                      software that stays maintainable.
+                    </p>
                   </div>
-                  <h3>M.Sc. (Tech), Embedded Systems</h3>
-                  <p className="school">Manipal University</p>
-                  <p className="edu-desc">
-                    Advanced software engineering, distributed systems, embedded architectures, and
-                    control logic.
-                  </p>
-                </article>
-                <article className="education-card glass-panel-inner">
-                  <div className="education-header">
-                    <span className="degree-badge">Graduate</span>
-                    <span className="education-year">2008 – 2012</span>
-                  </div>
-                  <h3>B.E., Electronics &amp; Communication</h3>
-                  <p className="school">K.V.G. College of Engineering</p>
-                  <p className="edu-desc">
-                    Signal processing, system automation, logic design, and core engineering
-                    fundamentals.
-                  </p>
-                </article>
+                  <Link to="/professional/blog" className="text-action-link">
+                    <span>All notes</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className="post-list">
+                  {recentPosts.map((post) => (
+                    <article key={post.slug} className="post-row">
+                      <p className="post-row-date">{post.date}</p>
+                      <div className="post-row-body">
+                        <h3>
+                          <Link
+                            to="/professional/blog/$blogid"
+                            params={{ blogid: post.slug }}
+                            className="post-row-title-link"
+                          >
+                            {post.title}
+                          </Link>
+                        </h3>
+                        <p className="post-row-summary">{post.summary}</p>
+                      </div>
+                      <Link
+                        to="/professional/blog/$blogid"
+                        params={{ blogid: post.slug }}
+                        className="text-action-link post-row-action"
+                      >
+                        <span>Read</span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                    </article>
+                  ))}
+                </div>
               </div>
             </section>
           </>

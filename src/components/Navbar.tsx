@@ -1,14 +1,23 @@
+import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Briefcase, Heart, BookOpen, ChevronLeft } from 'lucide-react'
 
 export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <header className="navbar-container">
-      <nav className="navbar-content">
+    <header className={`navbar-container ${isScrolled ? 'navbar-scrolled' : ''}`}>
+      <nav className="navbar-content" aria-label="Primary navigation">
         <Link to="/" className="navbar-brand">
-          <ChevronLeft className="back-chevron" size={16} />
-          <span>saajan.</span>
-          <strong>me</strong>
+          saajan.me
         </Link>
         <div className="navbar-links">
           <Link
@@ -17,8 +26,14 @@ export function Navbar() {
             className="navbar-link-item"
             activeOptions={{ exact: true }}
           >
-            <Briefcase size={15} />
-            <span>Professional</span>
+            Professional
+          </Link>
+          <Link
+            to="/professional/blog"
+            activeProps={{ className: 'active' }}
+            className="navbar-link-item"
+          >
+            Blog
           </Link>
           <Link
             to="/personal"
@@ -26,16 +41,7 @@ export function Navbar() {
             className="navbar-link-item"
             activeOptions={{ exact: true }}
           >
-            <Heart size={15} />
-            <span>Personal</span>
-          </Link>
-          <Link
-            to="/professional/blog"
-            activeProps={{ className: 'active' }}
-            className="navbar-link-item"
-          >
-            <BookOpen size={15} />
-            <span>Blog</span>
+            Personal
           </Link>
         </div>
       </nav>
