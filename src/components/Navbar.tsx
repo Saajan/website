@@ -24,16 +24,8 @@ export function Navbar() {
             to="/professional"
             activeProps={{ className: 'active' }}
             className="navbar-link-item"
-            activeOptions={{ exact: true }}
           >
             Professional
-          </Link>
-          <Link
-            to="/professional/blog"
-            activeProps={{ className: 'active' }}
-            className="navbar-link-item"
-          >
-            Blog
           </Link>
           <Link
             to="/personal"
