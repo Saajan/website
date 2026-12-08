@@ -3,7 +3,7 @@ import { Link, Outlet, createFileRoute, useRouterState } from '@tanstack/react-r
 import { ArrowRight, Mail } from 'lucide-react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
-import { posts } from '../blog/professional/posts'
+import { formatPostDate, posts } from '../blog/professional/posts'
 import {
   TimelineRulerBlock,
   type TimelineRulerItem,
@@ -395,7 +395,7 @@ function Professional() {
                 <div className="post-list">
                   {recentPosts.map((post) => (
                     <article key={post.slug} className="post-row">
-                      <p className="post-row-date">{post.date}</p>
+                      <p className="post-row-date">{formatPostDate(post.date)}</p>
                       <div className="post-row-body">
                         <h3>
                           <Link

@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
-import { posts } from '../../../blog/professional/posts'
+import { formatPostDate, posts } from '../../../blog/professional/posts'
 
 export const Route = createFileRoute('/professional/blog/')({
   component: ProfessionalBlogIndex,
@@ -23,7 +23,7 @@ function ProfessionalBlogIndex() {
         <div className="post-list">
           {sortedPosts.map((post) => (
             <article key={post.slug} className="post-row">
-              <p className="post-row-date">{post.date}</p>
+              <p className="post-row-date">{formatPostDate(post.date)}</p>
               <div className="post-row-body">
                 <h3>
                   <Link

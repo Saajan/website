@@ -2,7 +2,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { getPostBySlug } from '../../../blog/professional/posts'
+import { formatPostDate, getPostBySlug } from '../../../blog/professional/posts'
 
 export const Route = createFileRoute('/professional/blog/$blogid')({
   component: ProfessionalBlogPost,
@@ -21,7 +21,7 @@ function ProfessionalBlogPost() {
 
       <header className="article-header">
         <h1>{post?.title ?? 'Post not found'}</h1>
-        {post ? <p className="article-date">Published {post.date}</p> : null}
+        {post ? <p className="article-date">Published {formatPostDate(post.date)}</p> : null}
       </header>
 
       {post ? (
